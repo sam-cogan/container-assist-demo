@@ -1,0 +1,7 @@
+{
+  "name": "@ecommerce/shared",
+  "version": "1.0.0",
+  "description": "Shared utilities and types for e-commerce services",
+  "main": "index.js",
+  "private": true
+}

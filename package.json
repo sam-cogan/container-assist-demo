@@ -1,0 +1,32 @@
+{
+  "name": "ecommerce-demo",
+  "version": "1.0.0",
+  "description": "Multi-service e-commerce application for demonstrating Azure containerization-assist",
+  "private": true,
+  "workspaces": [
+    "services/frontend",
+    "services/api-gateway",
+    "services/user-service",
+    "services/product-service",
+    "services/order-service"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:python && npm run install:java",
+    "install:python": "cd services/product-service && pip install -r requirements.txt",
+    "install:java": "cd services/order-service && mvn install",
+    "dev:frontend": "npm run dev --workspace=services/frontend",
+    "dev:gateway": "npm run dev --workspace=services/api-gateway",
+    "dev:users": "npm run dev --workspace=services/user-service",
+    "dev:products": "cd services/product-service && python app.py",
+    "dev:orders": "cd services/order-service && mvn spring-boot:run"
+  },
+  "keywords": [
+    "microservices",
+    "docker",
+    "kubernetes",
+    "containerization",
+    "demo"
+  ],
+  "author": "Demo",
+  "license": "MIT"
+}
